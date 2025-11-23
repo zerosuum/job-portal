@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========= BASE ========= */
+@layer base {
+  html, body { @apply bg-gray-50 text-gray-900 antialiased; }
+
+  /* matikan underline tanpa mengubah warna */
+  a, a:visited, a:hover, a:focus, a:active { text-decoration: none !important; }
+  .prose a { text-decoration: none !important; }
+
+  button, [type="button"], [type="submit"] { @apply focus:outline-none; }
+}
+
+/* ========= COMPONENTS ========= */
+@layer components {
+  /* tombol */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md
+           bg-white border border-gray-300 text-sm font-medium text-gray-800
+           px-4 py-2 shadow-sm hover:bg-gray-100
+           focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md
+           bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white
+           shadow-sm hover:bg-gray-800 transition;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-md
+           bg-gray-100 text-gray-800 px-4 py-2 text-sm hover:bg-gray-200 transition;
+  }
+
+  /* navbar */
+  .navbar { @apply bg-white border-b border-gray-200 h-16 flex items-center justify-between px-6; }
+
+  .nav-link {
+    @apply relative text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors;
+  }
+  .nav-link-active {
+    @apply relative text-sm font-semibold text-gray-900;
+    /* jika ingin tanpa indicator, biarkan kosong */
+  }
+
+  /* kartu & layout */
+  .card      { @apply bg-white border border-gray-200 rounded-xl shadow-sm; }
+  .card-pad  { @apply p-6; }
+  .media-160 { height: 160px; }
+
+  .section   { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8; }
+}
