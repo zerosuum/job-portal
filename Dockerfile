@@ -1,6 +1,5 @@
 FROM php:8.4-fpm
 
-# Install PHP extensions and required system libraries
 RUN apt-get update \
  && apt-get install -y \
     libpng-dev \
@@ -15,19 +14,14 @@ RUN apt-get update \
 
 ENV COMPOSER_ALLOW_SUPERUSER=1
 
-# Set working directory
 WORKDIR /var/www
 
-# Copy project files
 COPY . .
 
-# Install composer (ambil dari image resmi composer)
 COPY --from=composer:2.6 /usr/bin/composer /usr/bin/composer
 
-# Install dependencies produksi
 RUN composer install --no-dev --optimize-autoloader
 
-# Permissions untuk storage dan cache
 RUN chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
 
 EXPOSE 9000

@@ -34,9 +34,3 @@ services:
       MYSQL_ROOT_HOST: '%'
     ports:
       - "3307:3306"
-    # opsional, kalau mau persist data
-    # volumes:
-    #   - dbdata:/var/lib/mysql
-
-# volumes:
-#   dbdata:
